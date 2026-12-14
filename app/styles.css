@@ -1,8 +1,7 @@
 :root {
-  color: #222820;
-  background: #f4f2ea;
-  font-family: system-ui, sans-serif;
-  line-height: 1.55;
+  color: #263328;
+  background: #f9f7f1;
+  font: 16px/1.6 system-ui, sans-serif;
 }
 
 * {
@@ -18,12 +17,12 @@ a {
 }
 
 a:focus-visible {
-  outline: 2px solid #385936;
-  outline-offset: 4px;
+  outline: 2px solid #365a3c;
+  outline-offset: 5px;
 }
 
 .shell {
-  width: min(100% - 2.5rem, 46rem);
+  width: min(100% - 3rem, 68rem);
   margin-inline: auto;
 }
 
@@ -31,82 +30,115 @@ a:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.45rem 0;
-  border-bottom: 1px solid #c9cabe;
+  min-height: 4.5rem;
+  border-bottom: 1px solid #d7d8ca;
 }
 
 .wordmark {
-  font-family: Georgia, serif;
-  font-size: 1.3rem;
-  font-weight: bold;
+  font: bold 1.4rem/1 Georgia, serif;
   text-decoration: none;
 }
 
+.site-header nav {
+  font-size: 0.88rem;
+}
+
 .intro {
-  padding: 3.5rem 0 1.5rem;
+  margin-block: 2.5rem 1.65rem;
 }
 
 h1 {
   margin: 0;
-  font-family: Georgia, serif;
-  font-weight: normal;
-  line-height: 1.1;
-  font-size: clamp(2.5rem, 7vw, 4.3rem);
+  font: normal clamp(2.65rem, 6.2vw, 4.65rem)/1.04 Georgia, serif;
+  letter-spacing: -0.045em;
 }
 
-p {
-  margin-block: 0.6rem;
+.intro p {
+  margin: 0.7rem 0 0;
+  color: #50594b;
 }
 
 .catalog {
-  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+  padding: 0 0 2.5rem;
   margin: 0;
   list-style: none;
 }
 
 .product-card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 0;
-  border-top: 1px solid #c9cabe;
+  display: block;
   text-decoration: none;
+}
+
+.product-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #e6ded2;
+}
+
+.product-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.65rem;
+}
+
+.product-caption strong {
+  display: block;
+  font: normal 1.4rem/1.2 Georgia, serif;
 }
 
 .product-card:hover strong {
   text-decoration: underline;
+  text-underline-offset: 0.17em;
 }
 
-.swatch {
-  display: block;
-  flex: 0 0 3.1rem;
-  height: 3.1rem;
-  border-radius: 0.25rem;
-}
-
-.clay { background: #bd7967; }
-.fern { background: #66816b; }
-.harvest { background: #cda45a; }
-
-.product-copy {
-  display: grid;
-  flex: 1;
-}
-
-.product-copy span, .category {
-  color: #4c5949;
-}
-
-.detail {
-  max-width: 38rem;
-  padding-block: 2.5rem;
-}
-
-.detail-swatch {
-  height: 12rem;
-  margin-block: 1.5rem;
+.category {
+  color: #50594b;
+  font-size: 0.86rem;
 }
 
 .price {
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
+}
+
+.detail {
+  padding-block: 1.6rem 3rem;
+}
+
+.back-link {
+  font-size: 0.9rem;
+  text-underline-offset: 0.2em;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.detail-copy h1 {
+  font-size: clamp(2.65rem, 5.5vw, 4.15rem);
+}
+
+.detail-copy .category {
+  margin: 0 0 0.5rem;
+}
+
+.detail-copy .price {
+  font-size: 1.15rem;
+}
+
+@media (max-width: 700px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
 }

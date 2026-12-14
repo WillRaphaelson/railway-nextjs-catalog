@@ -1,17 +1,28 @@
 # Supply Room
 
-A small Next.js App Router catalog. The product records live in lib/products.js. Next.js prerenders the homepage and each product detail page.
+A static product catalog built with the Next.js App Router. The homepage and each product page are generated at build time from the records in `lib/products.js`.
+
+[Open the live catalog](https://nextjs-catalog-guide-demo-production.up.railway.app/)
 
 ## Run locally
 
-Use Node.js 24. Install with npm ci and start with npm run dev. Open http://localhost:3000.
+Use Node.js 24.
 
-## Build
+```bash
+npm ci
+npm run dev
+```
 
-Run npm run build. Next.js writes the static files to out/. Open the homepage and /products/field-notebook/ to check the export.
+Open [localhost:3000](http://localhost:3000).
 
-## Deploy on Railway
+## Build and deploy
 
-Connect the GitHub repository as a Railway Website. Railpack detects the Next.js static export in next.config.mjs and publishes out/. Use a Railway-generated domain and enable PR Environments to preview changes before merge.
+Run `npm run build` to generate `out/`. The export includes `out/index.html` and `out/products/field-notebook/index.html`.
 
-The sample change adds a Desk Lamp record to lib/products.js. Check that the catalog lists it and that /products/desk-lamp/ has the title Desk Lamp | Supply Room.
+Fork this repository and connect your fork as a [Railway Website](https://docs.railway.com/websites). Railpack detects the Next.js static export and publishes the `out/` directory. Open the generated domain, then check that `/products/field-notebook/` loads directly.
+
+## Try a change
+
+Add a Desk Lamp record to `lib/products.js` using `/products/desk-lamp.webp`. Confirm the catalog lists it and `/products/desk-lamp/` has the browser title `Desk Lamp | Supply Room`. With Railway [PR Environments](https://docs.railway.com/environments) enabled, open the pull request's Railway URL to preview the change.
+
+The product photos in `public/products/` were made with OpenAI image generation for this demo.

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findProduct, products } from "../../../lib/products";
@@ -21,13 +22,22 @@ export default async function ProductPage({ params }) {
 
   return (
     <article className="detail">
-      <Link href="/">Back to catalog</Link>
-      <span className={"swatch detail-swatch " + product.tone} aria-hidden="true" />
-      <div>
-        <p className="category">{product.category}</p>
-        <h1>{product.name}</h1>
-        <p>{product.description}</p>
-        <p className="price">{product.price}</p>
+      <Link className="back-link" href="/">← Back to catalog</Link>
+      <div className="detail-grid">
+        <Image
+          className="product-photo"
+          src={product.image}
+          alt={product.imageAlt}
+          width={1280}
+          height={960}
+          unoptimized
+        />
+        <div className="detail-copy">
+          <p className="category">{product.category}</p>
+          <h1>{product.name}</h1>
+          <p>{product.description}</p>
+          <p className="price">{product.price}</p>
+        </div>
       </div>
     </article>
   );
