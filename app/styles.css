@@ -1,0 +1,112 @@
+:root {
+  color: #222820;
+  background: #f4f2ea;
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid #385936;
+  outline-offset: 4px;
+}
+
+.shell {
+  width: min(100% - 2.5rem, 46rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.45rem 0;
+  border-bottom: 1px solid #c9cabe;
+}
+
+.wordmark {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.intro {
+  padding: 3.5rem 0 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  line-height: 1.1;
+  font-size: clamp(2.5rem, 7vw, 4.3rem);
+}
+
+p {
+  margin-block: 0.6rem;
+}
+
+.catalog {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.product-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid #c9cabe;
+  text-decoration: none;
+}
+
+.product-card:hover strong {
+  text-decoration: underline;
+}
+
+.swatch {
+  display: block;
+  flex: 0 0 3.1rem;
+  height: 3.1rem;
+  border-radius: 0.25rem;
+}
+
+.clay { background: #bd7967; }
+.fern { background: #66816b; }
+.harvest { background: #cda45a; }
+
+.product-copy {
+  display: grid;
+  flex: 1;
+}
+
+.product-copy span, .category {
+  color: #4c5949;
+}
+
+.detail {
+  max-width: 38rem;
+  padding-block: 2.5rem;
+}
+
+.detail-swatch {
+  height: 12rem;
+  margin-block: 1.5rem;
+}
+
+.price {
+  font-weight: 600;
+}

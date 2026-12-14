@@ -1,0 +1,5 @@
+node_modules/
+.next/
+out/
+.railway/
+.DS_Store
